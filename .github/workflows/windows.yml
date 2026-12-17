@@ -1,0 +1,62 @@
+name: Windows · validar descarga
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Etiqueta publicada (v0.7.4, por ejemplo)'
+        required: true
+        type: string
+permissions: {}
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.version }}
+    steps:
+      - name: Descargar, verificar, abrir una partida y volver a cargarla
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:TAG -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Etiqueta no válida' }
+          $v = $env:TAG.Substring(1)
+          $base = "https://github.com/hernandezyim/GRYMM/releases/download/$env:TAG"
+          $name = "GRYMM-$v-Windows.zip"
+          $ProgressPreference = 'SilentlyContinue'
+          Set-Location $env:RUNNER_TEMP
+          Invoke-WebRequest "$base/$name" -OutFile $name -MaximumRetryCount 3 -RetryIntervalSec 4
+          Invoke-WebRequest "$base/SHA256SUMS.txt" -OutFile sums.txt -MaximumRetryCount 3 -RetryIntervalSec 4
+          $expected = (Get-FileHash $name -Algorithm SHA256).Hash + "  $name"
+          if ((Get-Content sums.txt) -notcontains $expected) { throw 'SHA-256 incorrecto' }
+          Expand-Archive -LiteralPath $name -DestinationPath game
+          $dir = (Resolve-Path "./game/GRYMM-$v-Win64").Path
+          if (!(Test-Path "$dir/GRYMM.pck")) { throw 'Falta el paquete' }
+          @'
+          extends SceneTree
+          func _initialize():
+              start.call_deferred()
+
+          func start():
+              var game = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+              game.testing = true
+              game.SAVE = "user://qa-windows-%s.dat" % OS.get_process_id()
+              game.LEGACY = ""
+              root.add_child(game)
+              game.set_process(false)
+              game.start_game(false)
+              if game.state != "play" or not game.chronicle.save(game) or not game.restore():
+                  quit(1)
+                  return
+              print("GRYMM_OK ", game.VERSION)
+              quit(0)
+          '@ | Set-Content smoke.gd -Encoding utf8NoBOM
+          $log = "$pwd/result.log"
+          $argsList = @('--headless','--quit-after','1200','--log-file',$log,'--script',"$pwd/smoke.gd")
+          $proc = Start-Process -FilePath "$dir/GRYMM.exe" -WorkingDirectory $dir -ArgumentList $argsList -PassThru -Wait
+          $output = Get-Content -LiteralPath $log -Raw
+          Write-Output $output
+          if ($proc.ExitCode -ne 0 -or !$output.Contains("GRYMM_OK $v") -or $output -match 'SCRIPT ERROR|ERROR:') {
+              throw 'Fallo al iniciar, guardar o recuperar el mundo'
+          }
