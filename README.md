@@ -7,6 +7,7 @@ Explora el valle, cruza el río y elige dónde levantar tu primer refugio. GRYMM
 
 | Versión | Windows x64 | Mac · Apple Silicon e Intel |
 |---|---|---|
+| [0.7.5 · Cobijo nocturno](https://github.com/hernandezyim/GRYMM/releases/tag/v0.7.5) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.7.5/GRYMM-0.7.5-Windows.zip) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.7.5/GRYMM-0.7.5-Mac.zip) |
 | [0.7.4 · Refugio en la ribera](https://github.com/hernandezyim/GRYMM/releases/tag/v0.7.4) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.7.4/GRYMM-0.7.4-Windows.zip) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.7.4/GRYMM-0.7.4-Mac.zip) |
 
 ![El valle junto al río en una partida de GRYMM 0.7.4](river.jpg)
