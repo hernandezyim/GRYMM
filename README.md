@@ -7,6 +7,7 @@ Explora el valle, cruza el río y elige dónde levantar tu primer refugio. GRYMM
 
 | Versión | Windows x64 | Mac · Apple Silicon e Intel |
 |---|---|---|
+| [0.8.7 · Luz contra la noche](https://github.com/hernandezyim/GRYMM/releases/tag/v0.8.7) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.8.7/GRYMM-0.8.7-Windows.zip) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.8.7/GRYMM-0.8.7-Mac.zip) |
 | [0.8.6 · Cuaderno a mano](https://github.com/hernandezyim/GRYMM/releases/tag/v0.8.6) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.8.6/GRYMM-0.8.6-Windows.zip) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.8.6/GRYMM-0.8.6-Mac.zip) |
 | [0.8.5 · Lo que acecha](https://github.com/hernandezyim/GRYMM/releases/tag/v0.8.5) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.8.5/GRYMM-0.8.5-Windows.zip) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.8.5/GRYMM-0.8.5-Mac.zip) |
 | [0.8.4 · Mar vivo](https://github.com/hernandezyim/GRYMM/releases/tag/v0.8.4) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.8.4/GRYMM-0.8.4-Windows.zip) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.8.4/GRYMM-0.8.4-Mac.zip) |
