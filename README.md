@@ -3,10 +3,11 @@
 
 Explora el valle, cruza el río y elige dónde levantar tu primer refugio. GRYMM es una aventura de supervivencia y construcción en 3D, en desarrollo para Windows y Mac.
 
-**[Última versión](https://github.com/hernandezyim/GRYMM/releases/latest)** · [Todas las versiones y novedades](https://github.com/hernandezyim/GRYMM/releases)
+**[Página del juego](https://hernandezyim.github.io/GRYMM/)** · **[Última versión](https://github.com/hernandezyim/GRYMM/releases/latest)** · [Todas las versiones y novedades](https://github.com/hernandezyim/GRYMM/releases)
 
 | Versión | Windows x64 | Mac · Apple Silicon e Intel |
 |---|---|---|
+| [0.8.2 · Camino compartido](https://github.com/hernandezyim/GRYMM/releases/tag/v0.8.2) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.8.2/GRYMM-0.8.2-Windows.zip) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.8.2/GRYMM-0.8.2-Mac.zip) |
 | [0.7.5 · Cobijo nocturno](https://github.com/hernandezyim/GRYMM/releases/tag/v0.7.5) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.7.5/GRYMM-0.7.5-Windows.zip) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.7.5/GRYMM-0.7.5-Mac.zip) |
 | [0.7.4 · Refugio en la ribera](https://github.com/hernandezyim/GRYMM/releases/tag/v0.7.4) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.7.4/GRYMM-0.7.4-Windows.zip) | [Descargar ZIP](https://github.com/hernandezyim/GRYMM/releases/download/v0.7.4/GRYMM-0.7.4-Mac.zip) |
 

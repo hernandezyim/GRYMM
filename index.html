@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRYMM · Supervivencia y construcción de fantasía, gratis para Windows y Mac</title>
+<meta name="description" content="GRYMM es un juego gratuito de supervivencia y construcción en un mundo abierto de fantasía. Juega solo o con amigos en Windows y Mac.">
+<meta property="og:title" content="GRYMM">
+<meta property="og:description" content="Sobrevive. Construye. Conquista. Evoluciona.">
+<meta property="og:image" content="oldwood.jpg">
+<style>
+:root{--ink:#0a1114;--deep:#0c1519;--panel:#15252a;--line:#dabc8933;--brass:#dabc89;--honey:#ebbd62;--sea:#9bc4b9;--text:#f3e6c4;--mute:#a4b3ad;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:18px/1.6 var(--serif)}
+a{color:var(--honey)}
+:focus-visible{outline:2px solid var(--honey);outline-offset:3px}
+.bar{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,44px);background:linear-gradient(#0a1114e6,#0a111400);font-family:var(--sans);font-size:.92rem}
+.bar img{height:26px;width:auto;display:block}
+.bar nav{display:flex;gap:clamp(14px,3vw,30px)}
+.bar a{color:var(--text);text-decoration:none}
+.bar a:hover{color:var(--honey)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:120px 20px 64px;background:#0a1114 url(oldwood.jpg) center 30%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#0a111466 0%,#0a111422 26%,#0a1114d9 56%,var(--ink) 94%)}
+.hero>div{position:relative;max-width:760px}
+.eyebrow{font-family:var(--sans);font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:#fff5d1;text-shadow:0 1px 8px #000,0 0 2px #000;margin:0 0 14px}
+.hero h1{margin:0}
+.hero h1 img{width:min(620px,86vw);height:auto;filter:drop-shadow(0 8px 26px #000c)}
+.rule{display:flex;align-items:center;gap:16px;justify-content:center;color:var(--brass);letter-spacing:.5em;font-size:.95rem;margin:6px 0 22px}
+.rule::before,.rule::after{content:"";height:1px;width:min(90px,14vw);background:var(--brass);opacity:.6}
+.tag{font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.4;margin:0 0 30px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;background:var(--brass);color:#1a1408;text-decoration:none;font:600 1rem var(--sans);border:1px solid #fff5d1;box-shadow:0 10px 30px #000a}
+.btn:hover{background:var(--honey)}
+.btn.ghost{background:#0a1114aa;color:var(--text);border-color:var(--brass)}
+.btn.ghost:hover{background:var(--panel)}
+.meta{display:flex;gap:10px 18px;justify-content:center;flex-wrap:wrap;list-style:none;padding:0;margin:26px 0 0;font:.8rem var(--sans);letter-spacing:.08em;color:var(--mute)}
+.meta li+li::before{content:"•";margin-right:18px;color:var(--brass)}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(60px,9vw,110px) clamp(16px,4vw,32px) 0}
+.kicker{font:.74rem var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--sea);margin:0 0 8px}
+h2{font-weight:normal;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.15;margin:0 0 30px;color:var(--text)}
+.chart{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:26px;align-items:stretch}
+.chart [role=tablist]{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.chart button{all:unset;cursor:pointer;display:flex;gap:16px;align-items:baseline;padding:15px 6px;border-bottom:1px solid var(--line);color:var(--mute);font-size:1.08rem}
+.chart button span{font:.74rem var(--sans);letter-spacing:.14em;color:var(--brass)}
+.chart button:hover{color:var(--text)}
+.chart button[aria-selected=true]{color:var(--honey);background:linear-gradient(90deg,#dabc8922,#0000)}
+.chart button:focus-visible{outline:2px solid var(--honey);outline-offset:-2px}
+.view{position:relative;min-height:340px;border:1px solid var(--line);background:var(--deep) center/cover;display:flex;align-items:flex-end;transition:background-image .3s}
+.view p{margin:0;padding:60px 22px 20px;width:100%;background:linear-gradient(#0000,#0a1114ee 60%);font-size:1.02rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--deep);padding:26px 24px}
+.card h3{margin:0 0 8px;font-weight:normal;font-size:1.2rem;color:var(--honey)}
+.card p{margin:0;color:var(--mute);font-size:.98rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.duo img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 54px;color:var(--mute)}
+.steps li::before{content:"0" counter(s);position:absolute;left:0;top:2px;font:.8rem var(--sans);letter-spacing:.14em;color:var(--brass)}
+.steps b{color:var(--text);font-weight:normal}
+.get{text-align:center;border:1px solid var(--line);background:linear-gradient(#15252a,#0c1519);padding:clamp(34px,6vw,64px) 20px}
+.get p{max-width:600px;margin:0 auto 26px;color:var(--mute)}
+details{max-width:720px;margin:0 auto;border-bottom:1px solid var(--line);text-align:left}
+details:first-of-type{margin-top:34px;border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 4px;color:var(--text)}
+details p{margin:0 0 16px;padding:0 4px;color:var(--mute);font-size:.98rem;max-width:none}
+footer{margin-top:90px;border-top:1px solid var(--line);text-align:center;padding:30px 20px 44px;color:var(--mute);font:.85rem var(--sans)}
+@media (max-width:760px){.chart,.duo{grid-template-columns:1fr}.chart [role=tablist]{flex-direction:row;overflow-x:auto;border-top:0}.chart button{white-space:nowrap;border:1px solid var(--line);margin-right:8px;padding:10px 14px}.view{min-height:240px}.bar nav a.opt{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.view{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="#top" aria-label="GRYMM, inicio"><img src="grymm.svg" alt=""></a>
+  <nav aria-label="Secciones">
+    <a class="opt" href="#mundo">El mundo</a>
+    <a class="opt" href="#novedades">Novedades</a>
+    <a class="opt" href="#amigos">Con amigos</a>
+    <a href="#descargar">Descargar</a>
+    <a href="https://github.com/hernandezyim/GRYMM/releases">Versiones ↗</a>
+  </nav>
+</header>
+<main>
+<section class="hero" id="top">
+  <div>
+    <p class="eyebrow">Supervivencia y construcción de fantasía</p>
+    <h1><img src="grymm.svg" alt="GRYMM"></h1>
+    <p class="rule">ALFA</p>
+    <p class="tag">El valle no te debe nada.<br>Lo que levantes aquí será tuyo.</p>
+    <div class="cta">
+      <a class="btn" data-os="win" href="https://github.com/hernandezyim/GRYMM/releases/latest"><span aria-hidden="true">↓</span> Descargar para Windows</a>
+      <a class="btn ghost" data-os="mac" href="https://github.com/hernandezyim/GRYMM/releases/latest"><span aria-hidden="true">↓</span> Descargar para Mac</a>
+    </div>
+    <ul class="meta"><li>Gratis</li><li>Windows x64 · Mac</li><li class="ver">Última versión</li></ul>
+  </div>
+</section>
+
+<section class="wrap" id="mundo">
+  <p class="kicker">El atlas</p>
+  <h2>Once regiones, una sola semilla</h2>
+  <div class="chart">
+    <div role="tablist" aria-label="Regiones" aria-orientation="vertical">
+      <button role="tab" aria-selected="true" aria-controls="vista" id="r1" data-img="forest.jpg" data-text="Donde empieza todo viajero. Vecinos, senderos y madera de sobra para la primera noche."><span>01</span>Bosque del Faro</button>
+      <button role="tab" aria-selected="false" aria-controls="vista" id="r2" tabindex="-1" data-img="oldwood.jpg" data-text="Riscos cubiertos de árboles viejos. El sol tarda en entrar y las criaturas no avisan."><span>02</span>Arboleda antigua</button>
+      <button role="tab" aria-selected="false" aria-controls="vista" id="r3" tabindex="-1" data-img="snow.jpg" data-text="Picos pelados y ruinas a la vista. El frío entumece: lleva estofado caliente."><span>03</span>Cumbres de escarcha</button>
+      <button role="tab" aria-selected="false" aria-controls="vista" id="r4" tabindex="-1" data-img="marsh.jpg" data-text="Agua quieta bajo la copa de los árboles. Buen sitio para pescar, malo para perderse."><span>04</span>Marisma de las garzas</button>
+      <button role="tab" aria-selected="false" aria-controls="vista" id="r5" tabindex="-1" data-img="desert.jpg" data-text="Arena, palmeras y sed. El agua se acaba antes que el camino."><span>05</span>Dunas de azafrán</button>
+    </div>
+    <div class="view" id="vista" role="tabpanel" aria-labelledby="r1" style="background-image:url(forest.jpg)"><p>Donde empieza todo viajero. Vecinos, senderos y madera de sobra para la primera noche.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <p class="kicker">El oficio</p>
+  <h2>Lo que harás para seguir en pie</h2>
+  <div class="cards">
+    <div class="card"><h3>Sobrevivir</h3><p>Hambre que crece con el esfuerzo, sed, aire bajo el agua y estados como veneno, quemadura o frío.</p></div>
+    <div class="card"><h3>Excavar y construir</h3><p>Cada bloque se puede quitar y poner. Tala, pica, levanta tu casa y guarda lo tuyo en cofres.</p></div>
+    <div class="card"><h3>Explorar</h3><p>Mundos amplios con chozas que saquear, minimapa, atlas y una brújula para volver a casa.</p></div>
+    <div class="card"><h3>Combatir</h3><p>Esquiva, bloquea con escudo y lee el golpe: rojo es crítico, amarillo normal, blanco débil.</p></div>
+    <div class="card"><h3>Modo creativo</h3><p>Cámbialo desde la pausa en cualquier mundo libre y construye sin límites.</p></div>
+    <div class="card"><h3>Modo Historia</h3><p>Una campaña con misiones y cinemáticas, separada del juego libre.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="novedades">
+  <p class="kicker">Versión 0.8.2</p>
+  <h2>Lo nuevo</h2>
+  <div class="cards">
+    <div class="card"><h3>Jugar por internet</h3><p>El juego abre la partida en tu router, te da un código de invitación y puede mostrarla en una lista pública.</p></div>
+    <div class="card"><h3>Nombres y duelos</h3><p>Cada viajero lleva su nombre sobre la cabeza y puede medirse con sus amigos sin perder la vida compartida.</p></div>
+    <div class="card"><h3>Mundos más amplios</h3><p>Terreno menos abrupto, chozas con cofres, minimapa permanente y brújula con distancias.</p></div>
+    <div class="card"><h3>Cuerpo y estados</h3><p>Sed, hambre según el esfuerzo, aire bajo el agua, veneno, quemadura, frío y aturdimiento.</p></div>
+    <div class="card"><h3>Mejor al tacto</h3><p>Árboles que caen, criaturas que se desploman, grietas finas al picar y manos más firmes sobre la herramienta.</p></div>
+    <div class="card"><h3>Tu viajero primero</h3><p>La personalización abre antes de cada mundo nuevo, con un botón para probar al azar.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="amigos">
+  <p class="kicker">Hasta ocho viajeros</p>
+  <h2>Un mundo, varios nombres</h2>
+  <div class="duo">
+    <img src="viajero.jpg" alt="Pantalla de personalización: rostro, piel, ojos, cabello, barba, túnica y complexión" loading="lazy" width="960" height="540">
+    <ol class="steps">
+      <li><b>Elige tu viajero y tu nombre.</b> Los demás lo verán sobre tu cabeza.</li>
+      <li><b>Anfitrión:</b> en Multijugador elige «Abrir a internet al alojar» y aloja un mundo guardado. El código de invitación se copia solo, y si quieres, tu partida aparece en la lista pública.</li>
+      <li><b>Invitado:</b> Multijugador → Unirse. Elige una partida abierta con Tab o pega el código, y pulsa Enter.</li>
+      <li><b>Si el router no lo permite:</b> ambos en una misma red privada gratuita como Tailscale o ZeroTier, y usad esa dirección.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap" id="descargar">
+  <div class="get">
+    <p class="kicker">Windows x64 · Mac</p>
+    <h2>Empieza tu primer día</h2>
+    <p>Gratis y sin cuenta. Se juega con teclado y ratón o con mando, sin conexión o con amigos.</p>
+    <div class="cta">
+      <a class="btn" data-os="win" href="https://github.com/hernandezyim/GRYMM/releases/latest"><span aria-hidden="true">↓</span> Descargar para Windows</a>
+      <a class="btn ghost" data-os="mac" href="https://github.com/hernandezyim/GRYMM/releases/latest"><span aria-hidden="true">↓</span> Descargar para Mac</a>
+    </div>
+    <ul class="meta"><li class="ver">Última versión</li><li>ZIP</li><li><a href="https://github.com/hernandezyim/GRYMM/releases">Todas las versiones</a></li></ul>
+    <details><summary>Instalación en Windows</summary><p>Pulsa «Extraer todo» sobre el ZIP descargado y abre GRYMM.exe sin separarlo de GRYMM.pck. No tiene firma de editor, así que Windows puede avisarte. Usa un controlador gráfico actualizado.</p></details>
+    <details><summary>Instalación en Mac</summary><p>Descomprime el ZIP y abre la aplicación GRYMM. Funciona en Mac con Apple Silicon e Intel. No está notarizada por Apple, así que el sistema puede avisarte al abrirla.</p></details>
+    <details><summary>Controles básicos</summary><p>WASD para moverte, clic izquierdo para golpear o romper, clic derecho para usar o colocar, E inventario, M atlas, R esquiva, F1 guía de campo. Todo se puede reasignar en Ajustes.</p></details>
+    <details><summary>Verificar la descarga</summary><p>Cada versión publica un archivo SHA256SUMS junto a los ZIP para comprobar que la descarga es íntegra.</p></details>
+  </div>
+</section>
+</main>
+<footer>GRYMM · versión alfa en desarrollo. Hecho con Godot Engine. Descargas alojadas en GitHub Releases.</footer>
+<script>
+// Region picker: arrow keys move between tabs, as the tabs pattern expects.
+const tabs=[...document.querySelectorAll('[role=tab]')],view=document.getElementById('vista');
+function pick(t,focus){tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  view.style.backgroundImage='url('+t.dataset.img+')';view.firstElementChild.textContent=t.dataset.text;view.setAttribute('aria-labelledby',t.id);if(focus)t.focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));
+  t.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true)}})});
+// Point every button at the newest published files; the plain links stay as fallback.
+fetch('https://api.github.com/repos/hernandezyim/GRYMM/releases/latest').then(r=>r.ok?r.json():null).then(rel=>{
+  if(!rel)return;
+  const find=re=>(rel.assets||[]).find(a=>re.test(a.name));
+  for(const [os,re] of [['win',/win/i],['mac',/mac/i]]){const a=find(re);if(a)document.querySelectorAll('[data-os='+os+']').forEach(b=>b.href=a.browser_download_url)}
+  document.querySelectorAll('.ver').forEach(v=>v.textContent='v'+rel.tag_name.replace(/^v/,''));
+}).catch(()=>{});
+</script>
+</body>
+</html>
