@@ -1,0 +1,77 @@
+name: Linux · validar servidor dedicado
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Etiqueta publicada (v0.8.9 o posterior)'
+        required: true
+        default: 'v0.8.9'
+        type: string
+permissions: {}
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    env:
+      TAG: ${{ inputs.version }}
+    steps:
+      - name: Verificar descargas y restaurar un mundo local de 20 plazas
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || exit 1
+          [[ $(printf '%s\n' v0.8.9 "$TAG" | sort -V | head -n 1) == v0.8.9 ]] || exit 1
+          cd "$(mktemp -d "$RUNNER_TEMP/grymm.XXXXXXXX")"
+          version=${TAG#v}
+          game="GRYMM-$version-Windows.zip"
+          base="https://github.com/hernandezyim/GRYMM/releases/download/$TAG"
+          engine=Godot_v4.5.1-stable_linux.x86_64
+          fetch() {
+            curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 120 "$1" -o "$2"
+          }
+          fetch "$base/SHA256SUMS.txt" sums
+          fetch "$base/$game" "$game"
+          grep -Fxq "$(sha256sum "$game")" sums
+          fetch "https://github.com/godotengine/godot/releases/download/4.5.1-stable/$engine.zip" "$engine.zip"
+          echo "5bccbed65a94b82c7c319fdb15719ee8113a6e503976cc54e16f1c61fe95f3d74e5e40b8449b5bb89ff7f424574c20af01a4f5ef08b389e4dc338b245185b0b9  $engine.zip" | sha512sum -c -
+          unzip -p "$engine.zip" "$engine" > "$engine"
+          chmod 700 "$engine"
+          unzip -p "$game" "GRYMM-$version-Win64/GRYMM.pck" > GRYMM.pck
+          test -s GRYMM.pck
+
+          export HOME="$PWD/home" XDG_DATA_HOME="$PWD/data" XDG_CONFIG_HOME="$PWD/config" XDG_CACHE_HOME="$PWD/cache"
+          mkdir "$HOME" "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+          world="$XDG_DATA_HOME/godot/app_userdata/Emberwake/server-qa.dat"
+          port=28561
+          pid=''
+          log=''
+          cleanup() {
+            if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; fi
+            if [[ -f "$log" ]]; then tail -n 60 "$log"; fi
+          }
+          trap cleanup EXIT
+          run_server() {
+            log="$1.log"
+            timeout -k 5s 150s "./$engine" --headless --main-pack "$PWD/GRYMM.pck" -- \
+              --servidor --local --puerto="$port" --mundo=qa --sala=Prueba > "$log" 2>&1 &
+            pid=$!
+            ready="^SERVER ready +room=Prueba +port=$port +.*world=user://server-qa[.]dat +scope=loopback +seats=20[[:space:]]*$"
+            until grep -Eq "$ready" "$log"; do
+              kill -0 "$pid" 2>/dev/null || return 1
+              sleep 1
+            done
+            touch "$world.stop"
+            wait "$pid"
+            pid=''
+            grep -Eq '^SERVER stop +saved=true[[:space:]]*$' "$log"
+            if grep -Eq 'SCRIPT ERROR|^ERROR:|^SERVER failed' "$log"; then return 1; fi
+            [[ -s "$world" && ! -e "$world.stop" ]]
+            grep '^SERVER ' "$log"
+            log=''
+          }
+          run_server inicio
+          cp "$world" original.dat
+          run_server reinicio
+          cmp original.dat "$world.prev"
+          echo 'Servidor local reiniciado con la partida anterior y cierre confirmado.'
