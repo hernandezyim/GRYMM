@@ -61,17 +61,23 @@ jobs:
               kill -0 "$pid" 2>/dev/null || return 1
               sleep 1
             done
+            # Startup and shutdown can each rotate the previous save.
+            [[ -s "$world" ]]
+            if [[ "$1" == reinicio ]]; then
+              cmp -s original.dat "$world" || cmp original.dat "$world.prev"
+            fi
+            cp "$world" ready.dat
             touch "$world.stop"
             wait "$pid"
             pid=''
             grep -Eq '^SERVER stop +saved=true[[:space:]]*$' "$log"
             if grep -Eq 'SCRIPT ERROR|^ERROR:|^SERVER failed' "$log"; then return 1; fi
-            [[ -s "$world" && ! -e "$world.stop" ]]
+            [[ -s "$world" && -s "$world.prev" && ! -e "$world.stop" ]]
+            cmp -s ready.dat "$world" || cmp ready.dat "$world.prev"
             grep '^SERVER ' "$log"
             log=''
           }
           run_server inicio
           cp "$world" original.dat
           run_server reinicio
-          cmp original.dat "$world.prev"
           echo 'Servidor local reiniciado con la partida anterior y cierre confirmado.'
