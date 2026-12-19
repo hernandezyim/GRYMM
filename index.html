@@ -5,98 +5,80 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GRYMM · Supervivencia y construcción de fantasía, gratis para Windows y Mac</title>
 <meta name="description" content="GRYMM es un juego gratuito de supervivencia y construcción en un mundo abierto de fantasía. Juega solo o con amigos en Windows y Mac.">
-<meta property="og:title" content="GRYMM">
-<meta property="og:description" content="Sobrevive. Construye. Conquista. Evoluciona.">
-<meta property="og:image" content="oldwood.jpg">
-<style>
-:root{--ink:#0a1114;--deep:#0c1519;--panel:#15252a;--line:#dabc8933;--brass:#dabc89;--honey:#ebbd62;--sea:#9bc4b9;--text:#f3e6c4;--mute:#a4b3ad;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+<link rel="icon" href="grymm.svg"><style>.cover,#top::before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cover{z-index:-3;object-fit:cover;object-position:65% center}#top::before{content:"";z-index:-2}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--ink);color:var(--text);font:18px/1.6 var(--serif)}
-a{color:var(--honey)}
-:focus-visible{outline:2px solid var(--honey);outline-offset:3px}
-.bar{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,44px);background:linear-gradient(#0a1114e6,#0a111400);font-family:var(--sans);font-size:.92rem}
-.bar img{height:26px;width:auto;display:block}
-.bar nav{display:flex;gap:clamp(14px,3vw,30px)}
-.bar a{color:var(--text);text-decoration:none}
-.bar a:hover{color:var(--honey)}
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:120px 20px 64px;background:#0a1114 url(oldwood.jpg) center 30%/cover}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#0a111466 0%,#0a111422 26%,#0a1114d9 56%,var(--ink) 94%)}
-.hero>div{position:relative;max-width:760px}
-.eyebrow{font-family:var(--sans);font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:#fff5d1;text-shadow:0 1px 8px #000,0 0 2px #000;margin:0 0 14px}
-.hero h1{margin:0}
-.hero h1 img{width:min(620px,86vw);height:auto;filter:drop-shadow(0 8px 26px #000c)}
-.rule{display:flex;align-items:center;gap:16px;justify-content:center;color:var(--brass);letter-spacing:.5em;font-size:.95rem;margin:6px 0 22px}
-.rule::before,.rule::after{content:"";height:1px;width:min(90px,14vw);background:var(--brass);opacity:.6}
-.tag{font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.4;margin:0 0 30px}
-.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;background:var(--brass);color:#1a1408;text-decoration:none;font:600 1rem var(--sans);border:1px solid #fff5d1;box-shadow:0 10px 30px #000a}
-.btn:hover{background:var(--honey)}
-.btn.ghost{background:#0a1114aa;color:var(--text);border-color:var(--brass)}
-.btn.ghost:hover{background:var(--panel)}
-.meta{display:flex;gap:10px 18px;justify-content:center;flex-wrap:wrap;list-style:none;padding:0;margin:26px 0 0;font:.8rem var(--sans);letter-spacing:.08em;color:var(--mute)}
-.meta li+li::before{content:"•";margin-right:18px;color:var(--brass)}
-.wrap{max-width:1120px;margin:0 auto;padding:clamp(60px,9vw,110px) clamp(16px,4vw,32px) 0}
-.kicker{font:.74rem var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--sea);margin:0 0 8px}
-h2{font-weight:normal;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.15;margin:0 0 30px;color:var(--text)}
-.chart{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:26px;align-items:stretch}
-.chart [role=tablist]{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.chart button{all:unset;cursor:pointer;display:flex;gap:16px;align-items:baseline;padding:15px 6px;border-bottom:1px solid var(--line);color:var(--mute);font-size:1.08rem}
-.chart button span{font:.74rem var(--sans);letter-spacing:.14em;color:var(--brass)}
-.chart button:hover{color:var(--text)}
-.chart button[aria-selected=true]{color:var(--honey);background:linear-gradient(90deg,#dabc8922,#0000)}
-.chart button:focus-visible{outline:2px solid var(--honey);outline-offset:-2px}
-.view{position:relative;min-height:340px;border:1px solid var(--line);background:var(--deep) center/cover;display:flex;align-items:flex-end;transition:background-image .3s}
-.view p{margin:0;padding:60px 22px 20px;width:100%;background:linear-gradient(#0000,#0a1114ee 60%);font-size:1.02rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.card{background:var(--deep);padding:26px 24px}
-.card h3{margin:0 0 8px;font-weight:normal;font-size:1.2rem;color:var(--honey)}
-.card p{margin:0;color:var(--mute);font-size:.98rem}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
-.duo img{width:100%;height:auto;display:block;border:1px solid var(--line)}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0}
-.steps li{counter-increment:s;position:relative;padding:0 0 18px 54px;color:var(--mute)}
-.steps li::before{content:"0" counter(s);position:absolute;left:0;top:2px;font:.8rem var(--sans);letter-spacing:.14em;color:var(--brass)}
-.steps b{color:var(--text);font-weight:normal}
-.get{text-align:center;border:1px solid var(--line);background:linear-gradient(#15252a,#0c1519);padding:clamp(34px,6vw,64px) 20px}
-.get p{max-width:600px;margin:0 auto 26px;color:var(--mute)}
-details{max-width:720px;margin:0 auto;border-bottom:1px solid var(--line);text-align:left}
-details:first-of-type{margin-top:34px;border-top:1px solid var(--line)}
-summary{cursor:pointer;padding:15px 4px;color:var(--text)}
-details p{margin:0 0 16px;padding:0 4px;color:var(--mute);font-size:.98rem;max-width:none}
-footer{margin-top:90px;border-top:1px solid var(--line);text-align:center;padding:30px 20px 44px;color:var(--mute);font:.85rem var(--sans)}
-@media (max-width:760px){.chart,.duo{grid-template-columns:1fr}.chart [role=tablist]{flex-direction:row;overflow-x:auto;border-top:0}.chart button{white-space:nowrap;border:1px solid var(--line);margin-right:8px;padding:10px 14px}.view{min-height:240px}.bar nav a.opt{display:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.view{transition:none}}
-</style>
-</head>
-<body>
-<header class="bar">
-  <a href="#top" aria-label="GRYMM, inicio"><img src="grymm.svg" alt=""></a>
-  <nav aria-label="Secciones">
-    <a class="opt" href="#mundo">El mundo</a>
-    <a class="opt" href="#novedades">Novedades</a>
-    <a class="opt" href="#amigos">Con amigos</a>
-    <a href="#descargar">Descargar</a>
-    <a href="https://github.com/hernandezyim/GRYMM/releases">Versiones ↗</a>
-  </nav>
-</header>
-<main>
-<section class="hero" id="top">
-  <div>
-    <p class="eyebrow">Supervivencia y construcción de fantasía</p>
-    <h1><img src="grymm.svg" alt="GRYMM"></h1>
-    <p class="rule">ALFA</p>
-    <p class="tag">El valle no te debe nada.<br>Lo que levantes aquí será tuyo.</p>
-    <div class="cta">
-      <a class="btn" data-os="win" href="https://github.com/hernandezyim/GRYMM/releases/download/v0.8.8/GRYMM-0.8.8-Windows.zip"><span aria-hidden="true">↓</span> Descargar para Windows</a>
-      <a class="btn ghost" data-os="mac" href="https://github.com/hernandezyim/GRYMM/releases/download/v0.8.8/GRYMM-0.8.8-Mac.zip"><span aria-hidden="true">↓</span> Descargar para Mac</a>
-    </div>
-    <ul class="meta"><li>Gratis</li><li>Windows x64 · Mac</li><li class="ver"><a href="https://github.com/hernandezyim/GRYMM/releases/tag/v0.8.8">v0.8.8</a></li></ul>
-  </div>
-</section>
+:root{--gold:#f1c47e;--ink:#071518;--edge:#ddbd7b50;--cream:#fff1d5;background:var(--ink);color:var(--cream);font:16px/1.6 system-ui,sans-serif;scroll-behavior:smooth;scroll-padding-top:80px}
+body,h1,h2,h3,p{margin:0}a,button{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;border:0;background:none;padding:0}a,button,summary{transition:.25s}a:hover,button:hover,summary:hover{color:var(--gold)}:focus-visible{outline:2px solid white;outline-offset:5px}
+header,.brand,nav,.outline,.cta,.btn,.platforms,.base,#sound,.alpha,.label,.meta,dialog div{display:flex;align-items:center}
+header{height:82px;position:fixed;z-index:5;inset:0 0 auto;justify-content:space-between;padding:0 5%;background:linear-gradient(#051214da,#06131444);border-bottom:1px solid #ffe5ad30;transition:.4s}
+header.dark{background:#061416f7}
+.brand{gap:12px}.brand svg{width:36px;height:38px;color:var(--gold);stroke-width:.9}.brand img{width:121px}
+nav{gap:clamp(24px,3.2vw,65px);height:100%}nav a,.outline,.btn,.label,.base,.kicker{font:600 12px/1.3 system-ui,sans-serif;letter-spacing:1.8px;text-transform:uppercase}
+nav a{height:100%;display:grid;place-items:center;position:relative;color:#fff6e5;letter-spacing:1.3px;text-shadow:0 1px 5px #000}nav a.active{color:var(--gold)}nav a.active:after{content:"";position:absolute;bottom:-1px;width:150%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}nav a.active:before,.alpha:before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 10px #ffa736a8}nav a.active:before{position:absolute;bottom:-4px}
+.outline{gap:11px;background:#08171970;border:1px solid #ebca9099;padding:12px 21px;border-radius:3px}.outline{color:var(--gold)}.outline svg{width:17px;height:17px}.outline:hover{background:#15272a;border-color:var(--gold)}#menu{display:none}
+#top{isolation:isolate;position:relative;display:flex;align-items:center;min-height:max(730px,100svh);padding:116px 0 100px 8%;overflow:hidden}#top::before{background:linear-gradient(0deg,#061416 0%,#05111580 10%,transparent 28%,transparent 77%,#04131873),linear-gradient(90deg,#021014b8,#0314187a 32%,transparent 64%)}
+.intro{width:min(42vw,690px)}.label,.kicker{color:var(--gold);letter-spacing:3.5px}.label:before,.kicker:before{content:"";display:inline-block;width:60px;height:10px;margin-right:16px;background:linear-gradient(var(--gold),var(--gold)) left center/95% 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right center/10px 100% no-repeat;clip-path:polygon(0 0,83% 0,83% 45%,92% 0,100% 50%,92% 100%,83% 55%,83% 100%,0 100%)}
+h1{margin:24px 0 30px -1%}h1 img{display:block;width:100%;filter:drop-shadow(0 9px 12px #0007)}.tag,h2,h3{font:normal clamp(32px,3vw,58px)/1.12 Georgia,serif;letter-spacing:-.035em}.lead{max-width:26em;font-size:clamp(16px,1.24vw,21px);margin:15px 0 32px;color:#e1e6df;text-wrap:pretty}
+.cta{gap:16px;flex-wrap:wrap}.btn{justify-content:center;gap:12px;min-height:56px;padding:0 27px;font-size:13px;letter-spacing:1.45px}
+.btn{color:#201911;font-weight:750;background:linear-gradient(120deg,#ffe0a0,#e9af57);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);outline:1px solid #82572780;outline-offset:-5px}
+.btn:hover,.btn:focus-visible{color:#000;background:#ffe5ae;transform:translateY(-2px);outline-color:#482804}
+.platforms{font-size:13px;gap:9px;color:#e6e9e0cf;margin-top:22px}.platforms i{width:3px;height:3px;background:var(--gold);transform:rotate(45deg);margin:0 6px}
+.base{position:absolute;inset:auto 5% 34px;justify-content:space-between;font-size:11px;color:#eee2c9}.scroll{position:absolute;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:9px;letter-spacing:3px;color:var(--gold)}
+#sound{gap:12px;letter-spacing:inherit;text-transform:inherit}small{font-size:inherit}#sound span{border:1px solid var(--edge);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;gap:2px}
+#sound b{height:6px;background:var(--gold);width:2px}#sound b:nth-child(2n){height:13px;animation-delay:-.25s}#sound b:nth-child(3){height:19px;animation-delay:-.45s}#sound[aria-pressed=true] b{animation-name:beat;animation-duration:.6s;animation-iteration-count:infinite;animation-direction:alternate}@keyframes beat{to{transform:scaleY(.25)}}
+.alpha{gap:8px}.alpha:before{margin-right:5px}.sparks{position:absolute;inset:0;z-index:-1;pointer-events:none}.sparks i{position:absolute;background:#ffb557;border-radius:50%;box-shadow:0 0 6px #ff8224;animation:rise 10s linear infinite;opacity:0}@keyframes rise{20%,70%{opacity:.85}to{transform:translate(60px,-170px)}}
+.wrap{max-width:1250px;width:86%;margin:auto;padding:90px 0;border-bottom:1px solid var(--edge)}h2{font-size:clamp(36px,4vw,68px);margin:18px 0 42px}h3{font-size:26px;margin-bottom:10px;color:var(--gold)}.wrap p:not(.kicker),li{color:#bfcac6}
+.chart,.duo,.cards{display:grid;grid-template-columns:1fr 2.3fr;gap:36px}
+[role=tablist]{display:grid}[role=tab]{text-align:left;font:20px Georgia;padding:20px 12px;border-bottom:1px solid var(--edge)}[role=tab] span{font:12px system-ui;color:var(--gold);margin-right:16px}[aria-selected=true]{color:var(--gold);background:linear-gradient(90deg,#deb47222,transparent);box-shadow:inset 2px 0}
+.view{background:center/cover;aspect-ratio:16/9;display:flex;align-items:end;cursor:zoom-in;border:1px solid var(--edge)}.view p{padding:80px 5% 4%;width:100%;background:linear-gradient(transparent,#031217f5);color:white!important}
+.cards{grid-template-columns:repeat(3,1fr);gap:40px}.card{padding:20px 0;border-top:1px solid var(--edge)}.duo{grid-template-columns:1.3fr 1fr;align-items:center}.duo img,dialog img{width:100%;display:block}.duo img{cursor:zoom-in}li{margin-bottom:15px;padding-left:5px}li::marker,b{color:var(--gold)}
+.get{max-width:750px;margin:auto;text-align:center}.get h2{margin-bottom:22px}.get .cta,.meta{justify-content:center;margin:32px 0}.meta{gap:22px;list-style:none;padding:0;font-size:14px}.meta a{color:var(--gold)}
+details{text-align:left;border-top:1px solid var(--edge)}summary{cursor:pointer;padding:20px 0;font:22px Georgia}details p{padding-bottom:22px}
+footer{text-align:center;color:#a9b5ae;font-size:13px;padding:44px 6%}
+dialog{background:#061316;color:var(--cream);width:min(94vw,125vh,1500px);padding:0;border:1px solid var(--edge)}dialog::backdrop{background:#020909ed}dialog div{justify-content:space-between;text-align:center}dialog button{font-size:26px;width:56px;height:56px}#closePic{position:absolute;right:0;top:0;background:#071518bc}body:has(dialog[open]){overflow:hidden}
+@media(max-width:1050px){.intro{width:49vw}#top{padding-left:6%}.btn{padding:0 17px;font-size:12px}nav{gap:20px}nav a{font-size:11px}.chart,.duo{grid-template-columns:1fr}[role=tablist]{display:flex;overflow:auto}[role=tab]{flex:none}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:870px){header{height:68px;gap:16px}.brand{margin-right:auto;gap:7px}.brand img{width:96px}.brand svg{width:27px}.outline{padding:9px 12px;font-size:10px;letter-spacing:1px}#menu{display:block;font-size:22px}nav{display:none;position:absolute;inset:68px 0 auto;background:#061416f7;height:auto;padding:28px;gap:28px}nav.open{display:grid}nav a.active:before,nav a.active:after{display:none}.intro{width:54vw}.cta{gap:10px}.btn{padding:0 12px;letter-spacing:1px}}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+#top{padding:0 6% 110px;align-items:end;min-height:max(100svh,780px)}.cover{height:60%;object-position:89% top}#top::before{background:linear-gradient(#04151961,transparent 20%,transparent 32%,#061518dc 54%,#061518 76%)}
+.intro .btn{font-size:13px}.intro{width:100%;max-width:505px}.label,.kicker{font-size:10px;letter-spacing:2.2px}.label:before{width:44px;margin-right:10px}h1{margin:17px 0 20px;width:96%}.tag{font-size:clamp(26px,7.4vw,40px)}.lead{font-size:15px;margin:12px 0 23px}.btn{font-size:11px;gap:7px;min-height:51px;padding:0 7px;flex:1}.btn svg{width:17px}.platforms{margin-top:16px}.base{bottom:22px;font-size:9px}.scroll{font-size:0;gap:0}#sound{gap:7px}.wrap{padding:60px 0;width:89%}.cards{grid-template-columns:1fr;gap:10px}.chart,.duo{gap:18px}.view{aspect-ratio:1.25;font-size:14px}.meta{gap:10px;font-size:12px}.alpha{gap:4px}h2{margin-bottom:25px}.steps{padding-left:24px}}
+@media(max-width:380px){.brand svg,.outline svg{display:none}.btn{font-size:10px}.lead{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-<section class="wrap" id="mundo">
-  <p class="kicker">El atlas</p>
+section[id]{scroll-margin-top:68px} :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.breach{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--edge)}
+.breach img,.breach input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.breach img:nth-child(2){clip-path:inset(0 calc(100% - var(--position)) 0 0)}
+.breach input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.breach:focus-within{outline:2px solid var(--gold)}
+.line{position:absolute;top:0;bottom:0;left:var(--position);background:var(--gold);width:2px}
+.line:after{content:'‹  ›';position:absolute;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:40px;height:40px;color:var(--gold);font-size:20px;background:var(--ink);border:1px solid;border-radius:50%}
+.ruler,.plate span{display:flex;justify-content:space-between;color:var(--gold);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-top:12px}
+.log h3:not(:first-child){margin-top:24px}.release{display:inline-block;color:var(--gold);margin-top:22px}kbd{border:1px solid var(--edge);padding:2px 6px}
+.preview{border-top:1px solid var(--edge);margin-top:68px;padding-top:52px}.preview h2{margin-bottom:14px}.preview>p{max-width:65ch}
+.look{display:grid;align-items:center;grid-template-columns:1.8fr 1fr;gap:5%;margin-top:30px}.look .plate{background:#18252b}.look .plate span{padding:0 18px 16px}.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}.plate{min-width:0;cursor:zoom-in}.plate img{width:100%;height:auto;display:block;border:1px solid var(--edge)}.plate:hover img{border-color:var(--gold)}
+@media(max-width:760px){.look{grid-template-columns:1fr;gap:20px}.plates{grid-template-columns:1fr}.ruler{font-size:9px;letter-spacing:.6px}}
+</style></head>
+<body>
+<header><a class="brand" href="#top" aria-label="Grymm, inicio"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path fill="#102121" d="m12 0 2 10 9 2-9 2-2 10-2-10-9-2 9-2Z"/><path d="M12 3v18M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><img src="grymm.svg" alt=""></a>
+<nav id="links"><a href="#top" class="active">Inicio</a><a href="#mundo">El mundo</a><a href="#amigos">Multijugador</a><a href="#novedades">Novedades</a></nav>
+<a class="outline" href="#descargar"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Descargar</a><button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links">☰</button></header>
+<main>
+<section id="top">
+<img class="cover" alt="" src="alba.jpg" fetchpriority="high">
+<div class="sparks" aria-hidden="true"></div>
+<div class="intro">
+<div class="label">Supervivencia y fantasía</div>
+<h1><img src="grymm.svg" alt="GRYMM"></h1>
+<p class="tag">El valle no te debe nada.</p>
+<p class="lead">Explora un mundo abierto, construye tu refugio y sobrevive en solitario o con amigos. Hasta 20 viajeros en un servidor dedicado.</p>
+<div class="cta"><a href="#descargar" class="btn"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Jugar gratis</a></div>
+<div class="platforms"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2 6.5 1v6.5H0zm7.5-1.1L16 0v7.5H7.5zM0 8.5h6.5V15L0 14zm7.5 0H16V16l-8.5-1z"/></svg>Windows <i></i><svg width="16" height="18" viewBox="0 0 20 22" fill="currentColor"><path d="M10 5Q10 1 15 0Q15 4 10 5M10 7C2 2-2 11 4 19Q6 22 9 20Q10 19 13 20Q16 22 19 15Q13 11 18 7Q15 4 10 7"/></svg>macOS</div>
+</div>
+<div class="base"><button id="sound" aria-pressed="false"><span><b></b><b></b><b></b><b></b><b></b></span> <small>Activar sonido</small></button>
+<a href="#mundo" class="scroll">Explorar<svg width="34" height="24" viewBox="0 0 34 24" stroke="currentColor" fill="none"><path d="m2 3 15 11L32 3M9 14l8 6 8-6"/><path fill="currentColor" d="m17 1 3 4-3 4-3-4z"/></svg></a>
+<a class="alpha" href="#novedades">Alfa · <span class="ver">v0.8.8</span></a></div>
+</section><section class="wrap" id="mundo">
+  <p class="kicker">El atlas · Cinco regiones destacadas</p>
   <h2>Once regiones, una sola semilla</h2>
   <div class="chart">
     <div role="tablist" aria-label="Regiones" aria-orientation="vertical">
@@ -112,10 +94,10 @@ footer{margin-top:90px;border-top:1px solid var(--line);text-align:center;paddin
 
 <section class="wrap">
   <p class="kicker">El oficio</p>
-  <h2>Lo que harás para seguir en pie</h2>
+  <h2>La vida en el valle</h2>
   <div class="cards">
     <div class="card"><h3>Sobrevivir</h3><p>Hambre que crece con el esfuerzo, sed, aire bajo el agua y estados como veneno, quemadura o frío.</p></div>
-    <div class="card"><h3>Excavar y construir</h3><p>Cada bloque se puede quitar y poner. Tala, pica, levanta tu casa y guarda lo tuyo en cofres.</p></div>
+    <div class="card"><h3>Excavar y construir</h3><p>Abre túneles y levanta muros bloque a bloque. Tala, pica, levanta tu casa y guarda lo tuyo en cofres.</p></div>
     <div class="card"><h3>Explorar</h3><p>Mundos amplios con chozas que saquear, minimapa, atlas y una brújula para volver a casa.</p></div>
     <div class="card"><h3>Combatir</h3><p>Esquiva, bloquea con escudo y lee el golpe: rojo es crítico, amarillo normal, blanco débil.</p></div>
     <div class="card"><h3>Modo creativo</h3><p>Cámbialo desde la pausa en cualquier mundo libre y construye sin límites.</p></div>
@@ -123,36 +105,41 @@ footer{margin-top:90px;border-top:1px solid var(--line);text-align:center;paddin
   </div>
 </section>
 
-<section class="wrap" id="novedades">
-  <p class="kicker">Versión 0.8.8 · Cantería</p>
-  <h2>Lo nuevo</h2>
-  <div class="cards">
-    <div class="card"><h3>De la lista a la mochila</h3><p>En tu mundo libre con comandos, abre el inventario con 4. Mayús + clic derecho guarda hasta una pila en supervivencia, estés en creativo o no. En la lista ampliada, toma un objeto con un clic y elige una casilla con otro.</p></div>
-    <div class="card"><h3>Todo a mano</h3><p>La rueda cambia de objeto sin golpear. Pulsa 1 para el mapa, 2 para las recetas, 3 para el bestiario y 4 para el inventario. R recarga.</p></div>
-    <div class="card"><h3>Busca cobertura</h3><p>La mira pasa de verde a rojo si hay un blanco a la vista y al alcance. El fuego concentrado agrieta paredes y puede abrir brechas. Si dejas de disparar antes de romperlas, se reparan poco a poco.</p></div>
-    <div class="card"><h3>Jugar por internet</h3><p>Únete con un código, una dirección IP o un dominio. Usa la misma versión que tus amigos.</p></div>
-    <div class="card"><h3>Nombres y duelos</h3><p>Cada viajero lleva su nombre sobre la cabeza y puede medirse con sus amigos sin perder la vida compartida.</p></div>
-    <div class="card"><h3>Mundos más amplios</h3><p>Terreno menos abrupto, chozas con cofres, minimapa permanente y brújula con distancias.</p></div>
-    <div class="card"><h3>Cuerpo y estados</h3><p>Sed, hambre según el esfuerzo, aire bajo el agua, veneno, quemadura, frío y aturdimiento.</p></div>
-    <div class="card"><h3>Mejor al tacto</h3><p>Árboles que caen, criaturas que se desploman, grietas finas al picar y manos más firmes sobre la herramienta.</p></div>
-    <div class="card"><h3>La noche acecha</h3><p>Lejos de casa y a oscuras, una jauría te sigue fuera de la luz. Lleva antorchas o aguanta hasta el amanecer.</p></div>
-    <div class="card"><h3>Mar vivo</h3><p>Bancos de peces, pulpos que sueltan tinta y tiburones que cazan a quien se atreve a nadar mar adentro.</p></div>
-    <div class="card"><h3>Agua y peligro</h3><p>Bucea y pica en el fondo sin que el agua te suba, y nota en la pantalla cuándo estás a punto de caer.</p></div>
-    <div class="card"><h3>Tu viajero primero</h3><p>La personalización abre antes de cada mundo nuevo, con un botón para probar al azar.</p></div>
-  </div>
-</section>
-
 <section class="wrap" id="amigos">
-  <p class="kicker">Hasta 20 plazas · multijugador en pruebas</p>
+  <p class="kicker">Multijugador experimental · Hasta 20 plazas</p>
   <h2>Un mundo, varios nombres</h2>
   <div class="duo">
     <img src="viajero.jpg" alt="Pantalla de personalización: rostro, piel, ojos, cabello, barba, túnica y complexión" loading="lazy" width="960" height="540">
     <ol class="steps">
       <li><b>Elige tu viajero y tu nombre.</b> Los demás lo verán sobre tu cabeza.</li>
       <li><b>Anfitrión:</b> en Multijugador elige «Abrir a internet al alojar» y aloja un mundo guardado. El código de invitación se copia solo, y si quieres, tu partida aparece en la lista pública.</li>
-      <li><b>Invitado:</b> Multijugador → Unirse. Pega el código, la IP o el dominio del servidor y pulsa Intro.</li>
-      <li><b>Juego en grupo:</b> hasta 19 invitados y el anfitrión, o 20 invitados en un servidor dedicado. El alojamiento no está incluido. La vida y la mochila se comparten; usa un mundo aparte con personas de confianza.</li>
+      <li><b>Invitado:</b> Multijugador → Unirse. Pega el código, la IP o el dominio y pulsa Intro. Usa la misma versión que tus amigos.</li>
+      <li><b>Servidor dedicado:</b> 20 jugadores, o 19 invitados si juega el anfitrión. El alojamiento no está incluido. La vida y el inventario se comparten; juega solo con personas de confianza.</li>
     </ol>
+  </div>
+</section>
+
+<section class="wrap" id="novedades">
+  <p class="kicker">Novedades · 0.8.8 disponible</p>
+  <h2>Cantería</h2>
+  <div class="duo"><div>
+    <div class="breach" style="--position:43%">
+      <img loading="lazy" src="breach.jpg" alt="La abertura en el muro después de la explosión" width="1440" height="810">
+      <img loading="lazy" src="board.jpg" alt="La misma pared de madera antes del impacto" width="1440" height="810">
+      <span class="line" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="43" aria-label="Comparar el muro antes y después de la explosión">
+    </div>
+    <div class="ruler"><span>Antes</span> Desliza para comparar <span>Después</span></div>
+  </div><div class="log">
+    <h3>Una brecha en el muro</h3><p>Concentra el fuego en un punto para abrir paso. Las grietas se cierran poco a poco si la pared aguanta. Así respondió una pared de prueba al impacto de un cohete.</p>
+    <h3>De la lista a la mochila</h3><p>Abre el inventario con <kbd>4</kbd>. En tu mundo libre con comandos, usa Mayús + clic derecho para guardar una pila en supervivencia, incluso desde creativo.</p>
+    <a class="release" href="https://github.com/hernandezyim/GRYMM/releases/tag/v0.8.8">Notas de la versión ↗</a>
+  </div></div>
+  <div class="preview"><p class="kicker">En desarrollo · 0.8.9</p>
+    <h2>Alba</h2><p>El amanecer del valle llega a los menús. Estas capturas de desarrollo aún no forman parte de la descarga de Cantería.</p>
+    <div class="look"><button class="plate"><img width="1536" height="608" loading="lazy" src="viajero-alba.jpg" alt="Viajero de Alba: frente, mochila y capa"><span>Ver el equipo de viaje ↗</span></button>
+<div><h3>El viajero del valle</h3><p>Una capucha de color pino, cuero gastado y una capa color brasa. Al equipar la mochila, el viajero carga el petate y la cantimplora.</p></div></div>
+    <div class="plates"><button class="plate"><img loading="lazy" width="1280" height="720" src="portada.jpg" alt="Inicio"><span>Inicio ↗</span></button><button class="plate"><img loading="lazy" width="1280" height="720" src="carga.jpg" alt="Carga del mundo"><span>Carga del mundo ↗</span></button><button class="plate"><img loading="lazy" width="1280" height="720" src="equipo.jpg" alt="Viajero e inventario"><span>Viajero e inventario ↗</span></button></div>
   </div>
 </section>
 
@@ -160,22 +147,22 @@ footer{margin-top:90px;border-top:1px solid var(--line);text-align:center;paddin
   <div class="get">
     <p class="kicker">Windows x64 · Mac</p>
     <h2>Empieza tu primer día</h2>
-    <p>Gratis y sin cuenta. Juega con teclado y ratón, sin conexión o con amigos.</p>
+    <p>Gratis y sin cuenta. Se juega con teclado y ratón, sin conexión o con amigos.</p>
     <div class="cta">
-      <a class="btn" data-os="win" href="https://github.com/hernandezyim/GRYMM/releases/download/v0.8.8/GRYMM-0.8.8-Windows.zip"><span aria-hidden="true">↓</span> Descargar para Windows</a>
-      <a class="btn ghost" data-os="mac" href="https://github.com/hernandezyim/GRYMM/releases/download/v0.8.8/GRYMM-0.8.8-Mac.zip"><span aria-hidden="true">↓</span> Descargar para Mac</a>
+      <a class="btn" data-os="win" href="https://github.com/hernandezyim/GRYMM/releases/download/v0.8.8/GRYMM-0.8.8-Windows.zip"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Windows x64</a>
+      <a class="btn ghost" data-os="mac" href="https://github.com/hernandezyim/GRYMM/releases/download/v0.8.8/GRYMM-0.8.8-Mac.zip"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> macOS</a>
     </div>
-    <ul class="meta"><li class="ver"><a href="https://github.com/hernandezyim/GRYMM/releases/tag/v0.8.8">v0.8.8</a></li><li>ZIP</li><li><a href="https://github.com/hernandezyim/GRYMM/releases">Todas las versiones</a></li></ul>
+    <ul class="meta"><li class="ver">v0.8.8</li><li>ZIP</li><li><a href="https://github.com/hernandezyim/GRYMM/releases">Todas las versiones</a></li></ul>
     <details><summary>Instalación en Windows</summary><p>Pulsa «Extraer todo» sobre el ZIP descargado y abre GRYMM.exe sin separarlo de GRYMM.pck. No tiene firma de editor, así que Windows puede avisarte. Usa un controlador gráfico actualizado.</p></details>
     <details><summary>Instalación en Mac</summary><p>Descomprime el ZIP y abre la aplicación GRYMM. Funciona en Mac con Apple Silicon e Intel. No está notarizada por Apple, así que el sistema puede avisarte al abrirla.</p></details>
-    <details><summary>Controles básicos</summary><p>WASD para moverte, clic izquierdo para golpear o romper, clic derecho para usar o colocar, E inventario, M atlas, R esquiva, F1 guía de campo. Todo se puede reasignar en Ajustes.</p></details>
+    <details><summary>Controles básicos</summary><p>WASD para moverte, clic izquierdo para golpear o romper, clic derecho para usar o colocar, rueda para cambiar de objeto, 1 mapa, 2 recetas, 3 bestiario, 4 inventario, R recarga y F1 guía.</p></details>
     <details><summary>Verificar la descarga</summary><p>Cada versión publica un archivo SHA256SUMS junto a los ZIP para comprobar que la descarga es íntegra.</p></details>
   </div>
 </section>
 </main>
 <footer>GRYMM · versión alfa en desarrollo. Hecho con Godot Engine. Descargas alojadas en GitHub Releases.</footer>
-<script>
-// Region picker: arrow keys move between tabs, as the tabs pattern expects.
+<dialog aria-label="Capturas de Grymm"><button id="closePic" aria-label="Cerrar">×</button><img alt=""><div><button id="prev" aria-label="Anterior">←</button><span aria-live="polite"></span><button id="next" aria-label="Siguiente">→</button></div></dialog>
+<script>// Region picker: arrow keys move between tabs, as the tabs pattern expects.
 const tabs=[...document.querySelectorAll('[role=tab]')],view=document.getElementById('vista');
 function pick(t,focus){tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   view.style.backgroundImage='url('+t.dataset.img+')';view.firstElementChild.textContent=t.dataset.text;view.setAttribute('aria-labelledby',t.id);if(focus)t.focus()}
@@ -183,19 +170,48 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));
   t.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true)}})});
 // Point every button at the newest published files; the plain links stay as fallback.
 fetch('https://api.github.com/repos/hernandezyim/GRYMM/releases/latest').then(r=>r.ok?r.json():null).then(rel=>{
-  if(!rel || rel.prerelease || rel.draft)return;
-  if(!/^v\d+\.\d+\.\d+$/.test(rel.tag_name))return;
-  // A stale API response must not downgrade the published links.
-  const listed=document.querySelector('.ver a').textContent;
-  if(rel.tag_name.localeCompare(listed,'en',{numeric:true})<=0)return;
+  if(!rel||rel.draft||rel.prerelease||!/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(rel.tag_name)||rel.tag_name.localeCompare('v0.8.8','en',{numeric:true})<=0)return;
   const find=os=>(rel.assets||[]).find(a=>a.name==='GRYMM-'+rel.tag_name.slice(1)+'-'+os+'.zip');
-  const win=find('Windows'),mac=find('Mac');
-  if(!win||!mac)return;
-  for(const [os,asset] of [['win',win],['mac',mac]]){
-    document.querySelectorAll('[data-os='+os+']').forEach(b=>b.href=asset.browser_download_url);
-  }
-  document.querySelectorAll('.ver a').forEach(v=>{v.textContent='v'+rel.tag_name.replace(/^v/,'');v.href="https://github.com/hernandezyim/GRYMM/releases/tag/"+rel.tag_name});
+  if(!find('Windows')||!find('Mac'))return;
+  for(const [os,platform] of [['win','Windows'],['mac','Mac']]){const a=find(platform);if(a)document.querySelectorAll('[data-os='+os+']').forEach(b=>b.href=a.browser_download_url)}
+  document.querySelectorAll('.ver').forEach(v=>v.textContent='v'+rel.tag_name.replace(/^v/,''));
 }).catch(()=>{});
-</script>
-</body>
-</html>
+
+const $=s=>document.querySelector(s), nav=$('nav'),menu=$('#menu'),header=$('header');
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.textContent=open?'×':'☰';header.classList.toggle('dark',open||scrollY>25)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
+const anchors=Array.from(nav.children);
+function mark(){header.classList.toggle('dark',scrollY>25||nav.classList.contains('open'));let current=anchors.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.42).pop();anchors.forEach(a=>a.classList.toggle('active',a===current&&$('#descargar').getBoundingClientRect().top>innerHeight*.42))}
+addEventListener('scroll',mark,{passive:true});mark();
+const box=$('dialog'),pics=tabs.map(t=>[t.dataset.img,t.lastElementChild.nextSibling.textContent]);
+pics.push([$('.duo img').getAttribute('src'),'Crea tu viajero']);
+const slider=$('.breach input');
+slider.oninput=()=>slider.parentElement.style.setProperty('--position',slider.value+'%');
+for(const button of document.querySelectorAll('.plate')){
+ const img=button.querySelector('img'), index=pics.length;
+ pics.push([img.getAttribute('src'),img.alt]);
+ button.onclick=()=>show(index);
+}
+let pos=0;
+function show(i){pos=(i+pics.length)%pics.length;const [url,name]=pics[pos];$('dialog img').src=url;$('dialog img').alt=name;$('dialog span').textContent=(pos+1)+' / '+pics.length+' · '+name;if(!box.open)box.showModal()}
+
+for(const [el,get] of [[view,()=>tabs.findIndex(t=>t.getAttribute('aria-selected')==='true')],[$('.duo img'),()=>5]]){
+ el.tabIndex=0;el.setAttribute('aria-haspopup','dialog');el.title='Ampliar captura';el.onclick=()=>show(get());el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(get())}}
+}
+$('#prev').onclick=()=>show(pos-1);$('#next').onclick=()=>show(pos+1);$('#closePic').onclick=()=>box.close();
+box.onclick=e=>{if(e.target===box)box.close()};
+let touch;box.ontouchstart=e=>touch=e.touches[0].clientX;box.ontouchend=e=>{const dx=touch-e.changedTouches[0].clientX;if(Math.abs(dx)>50)show(pos+Math.sign(dx))};
+document.addEventListener('keydown',e=>{if(box.open){if(e.key==='ArrowLeft')show(pos-1);if(e.key==='ArrowRight')show(pos+1)}else if(e.key==='Escape')toggle(false)});
+for(let i=0;i<36;i++){let s=document.createElement('i');s.style.cssText='left:'+Math.random()*100+'%;bottom:'+Math.random()*24+'%;width:'+(1+Math.random()*2)+'px;height:2px;animation-delay:-'+Math.random()*13+'s;animation-duration:'+(7+Math.random()*7)+'s';$('.sparks').append(s)}
+const sound=$('#sound');let ctx;
+sound.onclick=async()=>{
+ if(!ctx){
+ ctx=new AudioContext();let mix=ctx.createGain();mix.gain.value=0;mix.gain.linearRampToValueAtTime(.08,ctx.currentTime+2);mix.connect(ctx.destination);
+ [73.42,110,146.83,220.2,293.66,329.63,440].forEach((hz,i)=>{
+ let tone=ctx.createOscillator(),amp=ctx.createGain(),wave=ctx.createOscillator(),depth=ctx.createGain();tone.frequency.value=hz;wave.frequency.value=.023+i*.009;depth.gain.value=amp.gain.value=.32/(1+i*.65);wave.connect(depth).connect(amp.gain);tone.connect(amp).connect(mix);wave.start();tone.start()
+ });await ctx.resume()
+ }else if(ctx.state==='running')await ctx.suspend();else await ctx.resume();
+ let on=ctx.state==='running';sound.setAttribute('aria-pressed',on);sound.querySelector('small').textContent=on?'Silenciar':'Activar sonido'
+}
+</script></body></html>
