@@ -39,7 +39,10 @@ jobs:
               start.call_deferred()
 
           func start():
-              var game = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+              var launcher = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+              # The boot scene hands off to the actual world; only that world owns saves.
+              var game = load(launcher.WORLD).instantiate()
+              launcher.free()
               game.testing = true
               game.SAVE = "user://qa-windows-%s.dat" % OS.get_process_id()
               game.LEGACY = ""
@@ -50,6 +53,10 @@ jobs:
                   quit(1)
                   return
               print("GRYMM_OK ", game.VERSION)
+              game.queue_free()
+              await process_frame
+              await process_frame
+              await create_timer(.4).timeout
               quit(0)
           '@ | Set-Content smoke.gd -Encoding utf8NoBOM
           $log = "$pwd/result.log"
