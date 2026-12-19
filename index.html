@@ -28,19 +28,17 @@ h1{margin:24px 0 30px -1%}h1 img{display:block;width:100%;filter:drop-shadow(0 9
 #sound b{height:6px;background:var(--gold);width:2px}#sound b:nth-child(2n){height:13px;animation-delay:-.25s}#sound b:nth-child(3){height:19px;animation-delay:-.45s}#sound[aria-pressed=true] b{animation-name:beat;animation-duration:.6s;animation-iteration-count:infinite;animation-direction:alternate}@keyframes beat{to{transform:scaleY(.25)}}
 .alpha{gap:8px}.alpha:before{margin-right:5px}.sparks{position:absolute;inset:0;z-index:-1;pointer-events:none}.sparks i{position:absolute;background:#ffb557;border-radius:50%;box-shadow:0 0 6px #ff8224;animation:rise 10s linear infinite;opacity:0}@keyframes rise{20%,70%{opacity:.85}to{transform:translate(60px,-170px)}}
 .wrap{max-width:1250px;width:86%;margin:auto;padding:90px 0;border-bottom:1px solid var(--edge)}h2{font-size:clamp(36px,4vw,68px);margin:18px 0 42px}h3{font-size:26px;margin-bottom:10px;color:var(--gold)}.wrap p:not(.kicker),li{color:#bfcac6}
-.chart,.duo,.cards{display:grid;grid-template-columns:1fr 2.3fr;gap:36px}
-[role=tablist]{display:grid}[role=tab]{text-align:left;font:20px Georgia;padding:20px 12px;border-bottom:1px solid var(--edge)}[role=tab] span{font:12px system-ui;color:var(--gold);margin-right:16px}[aria-selected=true]{color:var(--gold);background:linear-gradient(90deg,#deb47222,transparent);box-shadow:inset 2px 0}
-.view{background:center/cover;aspect-ratio:16/9;display:flex;align-items:end;cursor:zoom-in;border:1px solid var(--edge)}.view p{padding:80px 5% 4%;width:100%;background:linear-gradient(transparent,#031217f5);color:white!important}
-.cards{grid-template-columns:repeat(3,1fr);gap:40px}.card{padding:20px 0;border-top:1px solid var(--edge)}.duo{grid-template-columns:1.3fr 1fr;align-items:center}.duo img,dialog img{width:100%;display:block}.duo img{cursor:zoom-in}li{margin-bottom:15px;padding-left:5px}li::marker,b{color:var(--gold)}
+.duo,.cards{display:grid;gap:36px}
+.cards{grid-template-columns:repeat(3,1fr);gap:40px}.card{padding:20px 0;border-top:1px solid var(--edge)}.duo{grid-template-columns:1.3fr 1fr;align-items:center}.duo img,dialog img{width:100%;display:block}li{margin-bottom:15px;padding-left:5px}li::marker,b{color:var(--gold)}
 .get{max-width:750px;margin:auto;text-align:center}.get h2{margin-bottom:22px}.get .cta,.meta{justify-content:center;margin:32px 0}.meta{gap:22px;list-style:none;padding:0;font-size:14px}.meta a{color:var(--gold)}
 details{text-align:left;border-top:1px solid var(--edge)}summary{cursor:pointer;padding:20px 0;font:22px Georgia}details p{padding-bottom:22px}
 footer{text-align:center;color:#a9b5ae;font-size:13px;padding:44px 6%}
 dialog{background:#061316;color:var(--cream);width:min(94vw,125vh,1500px);padding:0;border:1px solid var(--edge)}dialog::backdrop{background:#020909ed}dialog div{justify-content:space-between;text-align:center}dialog button{font-size:26px;width:56px;height:56px}#closePic{position:absolute;right:0;top:0;background:#071518bc}body:has(dialog[open]){overflow:hidden}
-@media(max-width:1050px){.intro{width:49vw}#top{padding-left:6%}.btn{padding:0 17px;font-size:12px}nav{gap:20px}nav a{font-size:11px}.chart,.duo{grid-template-columns:1fr}[role=tablist]{display:flex;overflow:auto}[role=tab]{flex:none}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:1050px){.intro{width:49vw}#top{padding-left:6%}.btn{padding:0 17px;font-size:12px}nav{gap:20px}nav a{font-size:11px}.duo{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}
 @media(max-width:870px){header{height:68px;gap:16px}.brand{margin-right:auto;gap:7px}.brand img{width:96px}.brand svg{width:27px}.outline{padding:9px 12px;font-size:10px;letter-spacing:1px}#menu{display:block;font-size:22px}nav{display:none;position:absolute;inset:68px 0 auto;background:#061416f7;height:auto;padding:28px;gap:28px}nav.open{display:grid}nav a.active:before,nav a.active:after{display:none}.intro{width:54vw}.cta{gap:10px}.btn{padding:0 12px;letter-spacing:1px}}
 @media(max-width:700px),(max-aspect-ratio:4/5){
 #top{padding:0 6% 110px;align-items:end;min-height:max(100svh,780px)}.cover{height:60%;object-position:89% top}#top::before{background:linear-gradient(#04151961,transparent 20%,transparent 32%,#061518dc 54%,#061518 76%)}
-.intro .btn{font-size:13px}.intro{width:100%;max-width:505px}.label,.kicker{font-size:10px;letter-spacing:2.2px}.label:before{width:44px;margin-right:10px}h1{margin:17px 0 20px;width:96%}.tag{font-size:clamp(26px,7.4vw,40px)}.lead{font-size:15px;margin:12px 0 23px}.btn{font-size:11px;gap:7px;min-height:51px;padding:0 7px;flex:1}.btn svg{width:17px}.platforms{margin-top:16px}.base{bottom:22px;font-size:9px}.scroll{font-size:0;gap:0}#sound{gap:7px}.wrap{padding:60px 0;width:89%}.cards{grid-template-columns:1fr;gap:10px}.chart,.duo{gap:18px}.view{aspect-ratio:1.25;font-size:14px}.meta{gap:10px;font-size:12px}.alpha{gap:4px}h2{margin-bottom:25px}.steps{padding-left:24px}}
+.intro .btn{font-size:13px}.intro{width:100%;max-width:505px}.label,.kicker{font-size:10px;letter-spacing:2.2px}.label:before{width:44px;margin-right:10px}h1{margin:17px 0 20px;width:96%}.tag{font-size:clamp(26px,7.4vw,40px)}.lead{font-size:15px;margin:12px 0 23px}.btn{font-size:11px;gap:7px;min-height:51px;padding:0 7px;flex:1}.btn svg{width:17px}.platforms{margin-top:16px}.base{bottom:22px;font-size:9px}.scroll{font-size:0;gap:0}#sound{gap:7px}.wrap{padding:60px 0;width:89%}.cards{grid-template-columns:1fr;gap:10px}.duo{gap:18px}.meta{gap:10px;font-size:12px}.alpha{gap:4px}h2{margin-bottom:25px}.steps{padding-left:24px}}
 @media(max-width:380px){.brand svg,.outline svg{display:none}.btn{font-size:10px}.lead{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
@@ -54,9 +52,59 @@ section[id]{scroll-margin-top:68px} :focus-visible{outline:2px solid var(--gold)
 .line:after{content:'‹  ›';position:absolute;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:40px;height:40px;color:var(--gold);font-size:20px;background:var(--ink);border:1px solid;border-radius:50%}
 .ruler,.plate span{display:flex;justify-content:space-between;color:var(--gold);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-top:12px}
 .log h3:not(:first-child){margin-top:24px}.release{display:inline-block;color:var(--gold);margin-top:22px}kbd{border:1px solid var(--edge);padding:2px 6px}
-.preview{border-top:1px solid var(--edge);margin-top:68px;padding-top:52px}.preview h2{margin-bottom:14px}.preview>p{max-width:65ch}
+.history{border-top:1px solid var(--edge);margin-top:68px;padding-top:52px}.preview h2{margin-bottom:14px}.preview>p{max-width:66ch}
 .look{display:grid;align-items:center;grid-template-columns:1.8fr 1fr;gap:5%;margin-top:30px}.look .plate{background:#18252b}.look .plate span{padding:0 18px 16px}.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}.plate{min-width:0;cursor:zoom-in}.plate img{width:100%;height:auto;display:block;border:1px solid var(--edge)}.plate:hover img{border-color:var(--gold)}
 @media(max-width:760px){.look{grid-template-columns:1fr;gap:20px}.plates{grid-template-columns:1fr}.ruler{font-size:9px;letter-spacing:.6px}}
+.atlas{display:grid;grid-template-columns:clamp(224px,22vw,283px) minmax(0,1fr);gap:24px}
+.regions{display:grid;grid-auto-rows:1fr}
+.regions button{display:flex;gap:14px;align-items:center;text-align:left;padding:8px 14px;min-height:44px;border-bottom:1px solid var(--edge);font:clamp(17px,1.42vw,21px)/1.1 Georgia,serif}
+.regions button:first-child{border-top:1px solid var(--edge)}
+.regions span,.entry small,.steps li:before{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:2px;color:var(--gold);font-variant-numeric:tabular-nums;text-transform:uppercase}
+.regions [aria-selected=true]{color:var(--gold);box-shadow:inset 2px 0;background:linear-gradient(90deg,#eabc6e26,transparent)}
+#vista{position:relative;isolation:isolate;border:1px solid var(--edge);display:grid;min-height:clamp(490px,42vw,548px)}
+.landscape{position:absolute;inset:0;cursor:zoom-in}
+.landscape img{display:block;width:100%;height:100%;object-fit:cover}
+.landscape span{position:absolute;top:20px;right:20px;background:#041114d4;padding:8px 14px;border:1px solid var(--edge);font-size:12px;letter-spacing:1px}
+.legend{position:relative;display:flex;gap:20px;align-items:end;justify-content:space-between;align-self:end;background:linear-gradient(transparent,#021015e0 52%,#021015f7);padding:100px 4% 4%;pointer-events:none}
+.entry h3{color:var(--cream);font-size:clamp(30px,3.2vw,50px);margin-top:6px}
+#vista .entry p{font-size:16px;color:#f4f4ea;max-width:56ch}
+.turn{display:flex;gap:10px;pointer-events:auto}
+.turn button{width:46px;height:46px;font-size:21px;color:var(--gold);border:1px solid var(--edge);border-radius:50%}
+.turn button:hover,.turn button:focus-visible{color:var(--ink);background:var(--gold)}
+.party{display:block;width:100%}
+.party img{aspect-ratio:2.5;object-fit:cover}
+.steps{list-style:none;padding:0;display:grid;gap:4%;grid-template-columns:repeat(3,1fr);margin:38px 0 30px;counter-reset:stage}
+.steps li{margin:0;padding:0;counter-increment:stage}
+.steps li:before{content:counter(stage,decimal-leading-zero);display:flex;align-items:center;background:linear-gradient(var(--edge),var(--edge)) right center/calc(100% - 36px) 1px no-repeat}
+.steps h3{margin:16px 0 10px;color:var(--cream)}
+.party-note{display:flex;align-items:center;gap:26px;padding:21px 24px;border-left:2px solid var(--gold);background:#d4b97e0d;font-size:15px}
+.party-note b{white-space:nowrap}
+dialog button{flex:none}
+dialog span{font-size:clamp(13px,2vw,16px);padding:6px 0}
+@media(max-width:960px){
+  .atlas{display:block}
+  .regions{display:flex;overflow-x:auto;margin-bottom:14px;scrollbar-color:var(--edge) var(--ink);scrollbar-width:thin}
+  .regions button{flex:none;min-height:52px;border-top:1px solid var(--edge);gap:9px;outline-offset:-4px}
+  .regions [aria-selected=true]{box-shadow:inset 0 -2px;background:linear-gradient(0deg,#eabc6e26,transparent)}
+  #vista{min-height:0;aspect-ratio:16/10}
+  .steps{grid-template-columns:1fr;gap:26px}
+  .steps h3{margin-top:10px}
+  .party-note{display:block}
+  .party-note p{margin-top:6px}
+  .party img{aspect-ratio:16/9}
+}
+@media(max-width:680px){
+  #vista{display:block;aspect-ratio:auto}
+  .landscape{display:block;position:relative;width:100%;aspect-ratio:16/10}
+  .landscape span{top:10px;right:10px;padding:5px 9px}
+  .legend{display:block;background:#051316;padding:18px 16px;min-height:206px}
+  .entry small{display:block;line-height:38px}
+  .turn{position:absolute;top:14px;right:14px}
+  .turn button{width:44px;height:44px}
+  .entry h3{margin-top:14px;font-size:27px}
+  #vista .entry p{font-size:15px}
+  .party-note{padding:16px}
+}
 </style></head>
 <body>
 <header><a class="brand" href="#top" aria-label="Grymm, inicio"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path fill="#102121" d="m12 0 2 10 9 2-9 2-2 10-2-10-9-2 9-2Z"/><path d="M12 3v18M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><img src="grymm.svg" alt=""></a>
@@ -76,19 +124,41 @@ section[id]{scroll-margin-top:68px} :focus-visible{outline:2px solid var(--gold)
 </div>
 <div class="base"><button id="sound" aria-pressed="false"><span><b></b><b></b><b></b><b></b><b></b></span> <small>Activar sonido</small></button>
 <a href="#mundo" class="scroll">Explorar<svg width="34" height="24" viewBox="0 0 34 24" stroke="currentColor" fill="none"><path d="m2 3 15 11L32 3M9 14l8 6 8-6"/><path fill="currentColor" d="m17 1 3 4-3 4-3-4z"/></svg></a>
-<a class="alpha" href="#novedades">Alfa · <span class="ver">v0.8.8</span></a></div>
+<a class="alpha" href="#novedades">Alfa · <span class="ver">v0.8.9</span></a></div>
 </section><section class="wrap" id="mundo">
-  <p class="kicker">El atlas · Cinco regiones destacadas</p>
+  <p class="kicker">Atlas · Semilla 26457</p>
   <h2>Once regiones, una sola semilla</h2>
-  <div class="chart">
-    <div role="tablist" aria-label="Regiones" aria-orientation="vertical">
-      <button role="tab" aria-selected="true" aria-controls="vista" id="r1" data-img="forest.jpg" data-text="Donde empieza todo viajero. Vecinos, senderos y madera de sobra para la primera noche."><span>01</span>Bosque del Faro</button>
-      <button role="tab" aria-selected="false" aria-controls="vista" id="r2" tabindex="-1" data-img="oldwood.jpg" data-text="Riscos cubiertos de árboles viejos. El sol tarda en entrar y las criaturas no avisan."><span>02</span>Arboleda antigua</button>
-      <button role="tab" aria-selected="false" aria-controls="vista" id="r3" tabindex="-1" data-img="snow.jpg" data-text="Picos pelados y ruinas a la vista. El frío entumece: lleva estofado caliente."><span>03</span>Cumbres de escarcha</button>
-      <button role="tab" aria-selected="false" aria-controls="vista" id="r4" tabindex="-1" data-img="marsh.jpg" data-text="Agua quieta bajo la copa de los árboles. Buen sitio para pescar, malo para perderse."><span>04</span>Marisma de las garzas</button>
-      <button role="tab" aria-selected="false" aria-controls="vista" id="r5" tabindex="-1" data-img="desert.jpg" data-text="Arena, palmeras y sed. El agua se acaba antes que el camino."><span>05</span>Dunas de azafrán</button>
+  <div class="atlas">
+    <div class="regions" role="tablist" aria-label="Regiones del valle" aria-orientation="vertical">
+      <button role="tab" id="region-forest" aria-selected="true" aria-controls="vista" data-img="atlas-forest.jpg" data-text="Entre claros y senderos, reúne madera para el primer refugio antes de que caiga la noche."><span aria-hidden="true">01</span>Bosque del Faro</button>
+      <button role="tab" id="region-meadow" aria-selected="false" aria-controls="vista" tabindex="-1" data-img="atlas-meadow.jpg" data-text="La hierba se extiende hasta el horizonte. Desde aquí es fácil elegir el rumbo y difícil pasar inadvertido."><span aria-hidden="true">02</span>Prado del Viento</button>
+      <button role="tab" id="region-oldwood" aria-selected="false" aria-controls="vista" tabindex="-1" data-img="atlas-oldwood.jpg" data-text="Los troncos ocultan el camino de vuelta. Deja una señal allí donde se bifurca el sendero."><span aria-hidden="true">03</span>Arboleda antigua</button>
+      <button role="tab" id="region-snow" aria-selected="false" aria-controls="vista" tabindex="-1" data-img="atlas-snow.jpg" data-text="La nieve borra los senderos de la montaña. Lleva algo caliente para el ascenso."><span aria-hidden="true">04</span>Cumbres de escarcha</button>
+      <button role="tab" id="region-marsh" aria-selected="false" aria-controls="vista" tabindex="-1" data-img="atlas-marsh.jpg" data-text="El agua se esconde bajo las copas. Busca un tramo de tierra firme antes de levantar el campamento."><span aria-hidden="true">05</span>Marisma de las garzas</button>
+      <button role="tab" id="region-desert" aria-selected="false" aria-controls="vista" tabindex="-1" data-img="atlas-desert.jpg" data-text="Las dunas parecen iguales desde abajo. Sube a una cresta y elige el camino más corto hacia el agua."><span aria-hidden="true">06</span>Dunas de azafrán</button>
+      <button role="tab" id="region-crystal" aria-selected="false" aria-controls="vista" tabindex="-1" data-img="atlas-crystal.jpg" data-text="Las vetas de cuarzo rompen la línea del paisaje. Usa sus perfiles para orientarte entre las rocas."><span aria-hidden="true">07</span>Arrecife de cuarzo</button>
+      <button role="tab" id="region-volcanic" aria-selected="false" aria-controls="vista" tabindex="-1" data-img="atlas-volcanic.jpg" data-text="El terreno volcánico cambia el color del valle. Busca un paso entre las laderas oscuras."><span aria-hidden="true">08</span>Caldera del alba</button>
+      <button role="tab" id="region-coast" aria-selected="false" aria-controls="vista" tabindex="-1" data-img="atlas-coast.jpg" data-text="Sigue la orilla hasta encontrar una entrada al mar. Mira atrás para reconocer la costa desde el agua."><span aria-hidden="true">09</span>Litoral de sal</button>
+      <button role="tab" id="region-ocean" aria-selected="false" aria-controls="vista" tabindex="-1" data-img="atlas-ocean.jpg" data-text="Cuando la costa desaparece, la brújula marca el regreso. Vigila el aire si bajas a las profundidades."><span aria-hidden="true">10</span>Mar abierto</button>
+      <button role="tab" id="region-highland" aria-selected="false" aria-controls="vista" tabindex="-1" data-img="atlas-highland.jpg" data-text="Desde las alturas se ven los pliegues del valle. Traza el descenso antes de dejar la cima."><span aria-hidden="true">11</span>Tierras altas</button>
     </div>
-    <div class="view" id="vista" role="tabpanel" aria-labelledby="r1" style="background-image:url(forest.jpg)"><p>Donde empieza todo viajero. Vecinos, senderos y madera de sobra para la primera noche.</p></div>
+    <div id="vista" role="tabpanel" aria-labelledby="region-forest">
+      <button class="landscape" aria-haspopup="dialog" aria-label="Ampliar Bosque del Faro">
+        <img src="atlas-forest.jpg" alt="Bosque del Faro" loading="lazy" width="1920" height="1080">
+        <span aria-hidden="true">Ampliar ↗</span>
+      </button>
+      <div class="legend">
+        <div class="entry" aria-live="polite" aria-atomic="true">
+          <small>Región 01 / 11</small>
+          <h3>Bosque del Faro</h3>
+          <p>Entre claros y senderos, reúne madera para el primer refugio antes de que caiga la noche.</p>
+        </div>
+        <div class="turn">
+          <button type="button" aria-label="Región anterior" aria-controls="vista">←</button>
+          <button type="button" aria-label="Región siguiente" aria-controls="vista">→</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -106,22 +176,30 @@ section[id]{scroll-margin-top:68px} :focus-visible{outline:2px solid var(--gold)
 </section>
 
 <section class="wrap" id="amigos">
-  <p class="kicker">Multijugador experimental · Hasta 20 plazas</p>
+  <p class="kicker">Multijugador experimental</p>
   <h2>Un mundo, varios nombres</h2>
-  <div class="duo">
-    <img src="viajero.jpg" alt="Pantalla de personalización: rostro, piel, ojos, cabello, barba, túnica y complexión" loading="lazy" width="960" height="540">
-    <ol class="steps">
-      <li><b>Elige tu viajero y tu nombre.</b> Los demás lo verán sobre tu cabeza.</li>
-      <li><b>Anfitrión:</b> en Multijugador elige «Abrir a internet al alojar» y aloja un mundo guardado. El código de invitación se copia solo, y si quieres, tu partida aparece en la lista pública.</li>
-      <li><b>Invitado:</b> Multijugador → Unirse. Pega el código, la IP o el dominio y pulsa Intro. Usa la misma versión que tus amigos.</li>
-      <li><b>Servidor dedicado:</b> 20 jugadores, o 19 invitados si juega el anfitrión. El alojamiento no está incluido. La vida y el inventario se comparten; juega solo con personas de confianza.</li>
-    </ol>
-  </div>
+  <button class="plate party"><img src="equipo-en-red.jpg" alt="Lira y Alden junto al río en una partida de prueba local" loading="lazy" width="1920" height="1080"><span>Partida de prueba local · Ampliar ↗</span></button>
+  <ol class="steps">
+    <li><h3>Prepara el viaje</h3>Instala la misma versión que tus amigos y elige tu nombre. Para probar el multijugador, usa un mundo nuevo.</li>
+    <li><h3>Comparte la dirección</h3>Si alojas la partida, envía el código por privado y mantén el juego abierto. No necesitas un servidor dedicado, pero tu router podría impedir la conexión.</li>
+    <li><h3>Entra al mundo</h3>Abre <b>Multijugador → Unirse</b>. Pega el código del anfitrión. Para un servidor dedicado, usa su IP o dominio. Incluye el puerto si te lo indican y pulsa <kbd>Intro</kbd>.</li>
+  </ol>
+  <aside class="party-note"><b>Hasta 20 viajeros</b><p>20 plazas en un servidor dedicado o 19 invitados y un anfitrión. El alojamiento no está incluido. La vida y el inventario se comparten. No hay autenticación ni contraseña de sala: restringe el acceso a tu grupo de confianza.</p></aside>
 </section>
 
 <section class="wrap" id="novedades">
-  <p class="kicker">Novedades · 0.8.8 disponible</p>
-  <h2>Cantería</h2>
+  <div class="preview">
+    <p class="kicker">Novedades · 0.8.9 disponible</p>
+    <h2>Alba</h2>
+    <p>El amanecer del valle llega al menú principal con música nueva. El inventario, los controles y las pantallas de carga ahora comparten los tonos de la portada.</p>
+    <div class="look"><button class="plate"><img width="1536" height="608" loading="lazy" src="viajero-alba.jpg" alt="Viajero de Alba: frente, mochila y capa"><span>Ver el equipo de viaje ↗</span></button>
+<div><h3>El viajero del valle</h3><p>Una capucha de color pino, cuero gastado y una capa color brasa. Al equipar la mochila, el viajero carga el petate y la cantimplora.</p></div></div>
+    <div class="plates"><button class="plate"><img loading="lazy" width="1280" height="720" src="portada.jpg" alt="Inicio"><span>Inicio ↗</span></button><button class="plate"><img loading="lazy" width="1280" height="720" src="carga.jpg" alt="Carga del mundo"><span>Carga del mundo ↗</span></button><button class="plate"><img loading="lazy" width="1280" height="720" src="equipo.jpg" alt="Viajero e inventario"><span>Viajero e inventario ↗</span></button></div>
+    <a class="release" href="https://github.com/hernandezyim/GRYMM/releases/tag/v0.8.9">Notas de Alba ↗</a>
+  </div>
+  <div class="history">
+    <p class="kicker">Versión anterior · 0.8.8</p>
+    <h2>Cantería</h2>
   <div class="duo"><div>
     <div class="breach" style="--position:43%">
       <img loading="lazy" src="breach.jpg" alt="La abertura en el muro después de la explosión" width="1440" height="810">
@@ -133,13 +211,8 @@ section[id]{scroll-margin-top:68px} :focus-visible{outline:2px solid var(--gold)
   </div><div class="log">
     <h3>Una brecha en el muro</h3><p>Concentra el fuego en un punto para abrir paso. Las grietas se cierran poco a poco si la pared aguanta. Así respondió una pared de prueba al impacto de un cohete.</p>
     <h3>De la lista a la mochila</h3><p>Abre el inventario con <kbd>4</kbd>. En tu mundo libre con comandos, usa Mayús + clic derecho para guardar una pila en supervivencia, incluso desde creativo.</p>
-    <a class="release" href="https://github.com/hernandezyim/GRYMM/releases/tag/v0.8.8">Notas de la versión ↗</a>
+    <a class="release" href="https://github.com/hernandezyim/GRYMM/releases/tag/v0.8.8">Notas de Cantería ↗</a>
   </div></div>
-  <div class="preview"><p class="kicker">En desarrollo · 0.8.9</p>
-    <h2>Alba</h2><p>El amanecer del valle llega a los menús. Estas capturas de desarrollo aún no forman parte de la descarga de Cantería.</p>
-    <div class="look"><button class="plate"><img width="1536" height="608" loading="lazy" src="viajero-alba.jpg" alt="Viajero de Alba: frente, mochila y capa"><span>Ver el equipo de viaje ↗</span></button>
-<div><h3>El viajero del valle</h3><p>Una capucha de color pino, cuero gastado y una capa color brasa. Al equipar la mochila, el viajero carga el petate y la cantimplora.</p></div></div>
-    <div class="plates"><button class="plate"><img loading="lazy" width="1280" height="720" src="portada.jpg" alt="Inicio"><span>Inicio ↗</span></button><button class="plate"><img loading="lazy" width="1280" height="720" src="carga.jpg" alt="Carga del mundo"><span>Carga del mundo ↗</span></button><button class="plate"><img loading="lazy" width="1280" height="720" src="equipo.jpg" alt="Viajero e inventario"><span>Viajero e inventario ↗</span></button></div>
   </div>
 </section>
 
@@ -149,28 +222,68 @@ section[id]{scroll-margin-top:68px} :focus-visible{outline:2px solid var(--gold)
     <h2>Empieza tu primer día</h2>
     <p>Gratis y sin cuenta. Se juega con teclado y ratón, sin conexión o con amigos.</p>
     <div class="cta">
-      <a class="btn" data-os="win" href="https://github.com/hernandezyim/GRYMM/releases/download/v0.8.8/GRYMM-0.8.8-Windows.zip"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Windows x64</a>
-      <a class="btn ghost" data-os="mac" href="https://github.com/hernandezyim/GRYMM/releases/download/v0.8.8/GRYMM-0.8.8-Mac.zip"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> macOS</a>
+      <a class="btn" data-os="win" href="https://github.com/hernandezyim/GRYMM/releases/download/v0.8.9/GRYMM-0.8.9-Windows.zip"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Windows x64</a>
+      <a class="btn ghost" data-os="mac" href="https://github.com/hernandezyim/GRYMM/releases/download/v0.8.9/GRYMM-0.8.9-Mac.zip"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> macOS</a>
     </div>
-    <ul class="meta"><li class="ver">v0.8.8</li><li>ZIP</li><li><a href="https://github.com/hernandezyim/GRYMM/releases">Todas las versiones</a></li></ul>
+    <ul class="meta"><li class="ver">v0.8.9</li><li>ZIP</li><li><a href="https://github.com/hernandezyim/GRYMM/releases">Todas las versiones</a></li></ul>
     <details><summary>Instalación en Windows</summary><p>Pulsa «Extraer todo» sobre el ZIP descargado y abre GRYMM.exe sin separarlo de GRYMM.pck. No tiene firma de editor, así que Windows puede avisarte. Usa un controlador gráfico actualizado.</p></details>
     <details><summary>Instalación en Mac</summary><p>Descomprime el ZIP y abre la aplicación GRYMM. Funciona en Mac con Apple Silicon e Intel. No está notarizada por Apple, así que el sistema puede avisarte al abrirla.</p></details>
+    <details><summary>Actualizar sin perder tu mundo</summary><p>Haz una copia desde el gestor de mundos y cierra el juego antes de actualizar. Para probar versiones anteriores, utiliza una ranura distinta. No desactives las protecciones del sistema.</p></details>
     <details><summary>Controles básicos</summary><p>WASD para moverte, clic izquierdo para golpear o romper, clic derecho para usar o colocar, rueda para cambiar de objeto, 1 mapa, 2 recetas, 3 bestiario, 4 inventario, R recarga y F1 guía.</p></details>
-    <details><summary>Verificar la descarga</summary><p>Cada versión publica un archivo SHA256SUMS junto a los ZIP para comprobar que la descarga es íntegra.</p></details>
+    <details><summary>Verificar la descarga</summary><p>Compara la suma SHA-256 del ZIP con la de <a class="release" href="https://github.com/hernandezyim/GRYMM/releases/download/v0.8.9/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p></details>
   </div>
 </section>
 </main>
 <footer>GRYMM · versión alfa en desarrollo. Hecho con Godot Engine. Descargas alojadas en GitHub Releases.</footer>
 <dialog aria-label="Capturas de Grymm"><button id="closePic" aria-label="Cerrar">×</button><img alt=""><div><button id="prev" aria-label="Anterior">←</button><span aria-live="polite"></span><button id="next" aria-label="Siguiente">→</button></div></dialog>
-<script>// Region picker: arrow keys move between tabs, as the tabs pattern expects.
-const tabs=[...document.querySelectorAll('[role=tab]')],view=document.getElementById('vista');
-function pick(t,focus){tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
-  view.style.backgroundImage='url('+t.dataset.img+')';view.firstElementChild.textContent=t.dataset.text;view.setAttribute('aria-labelledby',t.id);if(focus)t.focus()}
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));
-  t.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true)}})});
+<script>
+const tabs=Array.from(document.querySelectorAll('.regions [role=tab]'));
+const tabstrip=document.querySelector('.regions'),panel=document.querySelector('#vista');
+const opener=panel.querySelector('.landscape'),picture=opener.querySelector('img');
+const compact=matchMedia('(max-width:960px)');
+const nameOf=tab=>tab.lastChild.textContent.trim();
+const number=n=>String(n).padStart(2,'0');
+let region=0;
+function alignStrip(){
+  tabstrip.setAttribute('aria-orientation',compact.matches?'horizontal':'vertical');
+  if(compact.matches){
+    const tab=tabs[region];
+    const middle=tab.getBoundingClientRect().left-tabstrip.getBoundingClientRect().left+tab.offsetWidth/2;
+    tabstrip.scrollLeft+=middle-tabstrip.clientWidth/2;
+  }
+}
+compact.addEventListener('change',alignStrip);
+alignStrip();
+function pick(index,focus=false){
+  region=(index+tabs.length)%tabs.length;
+  const selected=tabs[region],name=nameOf(selected);
+  tabs.forEach(tab=>{
+    tab.tabIndex=tab===selected?0:-1;
+    tab.setAttribute('aria-selected',tab===selected);
+  });
+  panel.setAttribute('aria-labelledby',selected.id);
+  picture.src=selected.dataset.img;
+  picture.alt=name;
+  opener.setAttribute('aria-label','Ampliar '+name);
+  panel.querySelector('small').textContent='Región '+number(region+1)+' / '+number(tabs.length);
+  panel.querySelector('h3').textContent=name;
+  panel.querySelector('p').textContent=selected.dataset.text;
+  if(focus)selected.focus({preventScroll:true});
+  alignStrip();
+}
+tabs.forEach((tab,i)=>tab.onclick=()=>pick(i));
+document.querySelector('.turn button:first-child').onclick=()=>pick(region-1);
+document.querySelector('.turn button:last-child').onclick=()=>pick(region+1);
+document.querySelector('.atlas').onkeydown=e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey)return;
+  const moves={ArrowDown:region+1,ArrowRight:region+1,ArrowUp:region-1,ArrowLeft:region-1,Home:0,End:tabs.length-1};
+  if(!Object.hasOwn(moves,e.key))return;
+  e.preventDefault();
+  pick(moves[e.key],tabstrip.contains(e.target));
+};
 // Point every button at the newest published files; the plain links stay as fallback.
 fetch('https://api.github.com/repos/hernandezyim/GRYMM/releases/latest').then(r=>r.ok?r.json():null).then(rel=>{
-  if(!rel||rel.draft||rel.prerelease||!/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(rel.tag_name)||rel.tag_name.localeCompare('v0.8.8','en',{numeric:true})<=0)return;
+  if(!rel||rel.draft||rel.prerelease||!/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(rel.tag_name)||rel.tag_name.localeCompare('v0.8.9','en',{numeric:true})<=0)return;
   const find=os=>(rel.assets||[]).find(a=>a.name==='GRYMM-'+rel.tag_name.slice(1)+'-'+os+'.zip');
   if(!find('Windows')||!find('Mac'))return;
   for(const [os,platform] of [['win','Windows'],['mac','Mac']]){const a=find(platform);if(a)document.querySelectorAll('[data-os='+os+']').forEach(b=>b.href=a.browser_download_url)}
@@ -184,20 +297,24 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)}
 const anchors=Array.from(nav.children);
 function mark(){header.classList.toggle('dark',scrollY>25||nav.classList.contains('open'));let current=anchors.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.42).pop();anchors.forEach(a=>a.classList.toggle('active',a===current&&$('#descargar').getBoundingClientRect().top>innerHeight*.42))}
 addEventListener('scroll',mark,{passive:true});mark();
-const box=$('dialog'),pics=tabs.map(t=>[t.dataset.img,t.lastElementChild.nextSibling.textContent]);
-pics.push([$('.duo img').getAttribute('src'),'Crea tu viajero']);
+const box=$('dialog'),pics=tabs.map(tab=>[tab.dataset.img,nameOf(tab)]);
 const slider=$('.breach input');
 slider.oninput=()=>slider.parentElement.style.setProperty('--position',slider.value+'%');
+opener.onclick=()=>show(region);
 for(const button of document.querySelectorAll('.plate')){
- const img=button.querySelector('img'), index=pics.length;
- pics.push([img.getAttribute('src'),img.alt]);
- button.onclick=()=>show(index);
+  const img=button.querySelector('img'),index=pics.length;
+  pics.push([img.getAttribute('src'),img.alt]);
+  button.setAttribute('aria-haspopup','dialog');
+  button.onclick=()=>show(index);
 }
 let pos=0;
-function show(i){pos=(i+pics.length)%pics.length;const [url,name]=pics[pos];$('dialog img').src=url;$('dialog img').alt=name;$('dialog span').textContent=(pos+1)+' / '+pics.length+' · '+name;if(!box.open)box.showModal()}
-
-for(const [el,get] of [[view,()=>tabs.findIndex(t=>t.getAttribute('aria-selected')==='true')],[$('.duo img'),()=>5]]){
- el.tabIndex=0;el.setAttribute('aria-haspopup','dialog');el.title='Ampliar captura';el.onclick=()=>show(get());el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(get())}}
+function show(i){
+  pos=(i+pics.length)%pics.length;
+  const [url,name]=pics[pos];
+  $('dialog img').src=url;
+  $('dialog img').alt=name;
+  $('dialog span').textContent=(pos+1)+' / '+pics.length+' · '+name;
+  if(!box.open)box.showModal();
 }
 $('#prev').onclick=()=>show(pos-1);$('#next').onclick=()=>show(pos+1);$('#closePic').onclick=()=>box.close();
 box.onclick=e=>{if(e.target===box)box.close()};
